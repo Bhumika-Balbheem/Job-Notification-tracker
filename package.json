@@ -1,0 +1,13 @@
+{
+  "name": "job-notification-design-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Premium SaaS design system foundation for a Job Notification App.",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "devDependencies": {
+    "serve": "^14.2.3"
+  }
+}
+

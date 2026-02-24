@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Job Notification App – Design System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="top-bar__left">Job Notification App</div>
+        <div class="top-bar__center">
+          <span class="top-bar__step-label">Design System</span>
+          <span class="top-bar__step-progress">Step 1 / 4</span>
+        </div>
+        <div class="top-bar__right">
+          <span class="status-badge status-badge--not-started">Not Started</span>
+        </div>
+      </header>
+
+      <!-- Context Header -->
+      <section class="context-header">
+        <div class="context-header__inner">
+          <h1 class="context-header__title">Foundational Design System</h1>
+          <p class="context-header__subtitle">
+            Establish the visual language, layout, and components for a calm, production-grade job notification product.
+          </p>
+        </div>
+      </section>
+
+      <!-- Main Layout -->
+      <main class="layout">
+        <!-- Primary Workspace (70%) -->
+        <section class="layout__primary">
+          <div class="card card--section">
+            <header class="card__header">
+              <h2 class="card__title">Tokens &amp; Foundations</h2>
+              <p class="card__subtitle">
+                Color, typography, spacing, and interaction rules that apply across the entire application.
+              </p>
+            </header>
+            <div class="card__body">
+              <div class="grid grid--two">
+                <div class="stack stack--24">
+                  <h3 class="section-label">Color System</h3>
+                  <ul class="token-list">
+                    <li class="token">
+                      <div class="token__swatch token__swatch--background"></div>
+                      <div class="token__meta">
+                        <div class="token__name">Background</div>
+                        <div class="token__value">#F7F6F3</div>
+                        <div class="token__description">Off-white base, used for all screens.</div>
+                      </div>
+                    </li>
+                    <li class="token">
+                      <div class="token__swatch token__swatch--text"></div>
+                      <div class="token__meta">
+                        <div class="token__name">Primary Text</div>
+                        <div class="token__value">#111111</div>
+                        <div class="token__description">Default text color for all copy.</div>
+                      </div>
+                    </li>
+                    <li class="token">
+                      <div class="token__swatch token__swatch--accent"></div>
+                      <div class="token__meta">
+                        <div class="token__name">Accent</div>
+                        <div class="token__value">#8B0000</div>
+                        <div class="token__description">Deep red for primary actions and critical states.</div>
+                      </div>
+                    </li>
+                    <li class="token">
+                      <div class="token__swatch token__swatch--success"></div>
+                      <div class="token__meta">
+                        <div class="token__name">Success</div>
+                        <div class="token__value">Muted green</div>
+                        <div class="token__description">Used sparingly for confirmations.</div>
+                      </div>
+                    </li>
+                    <li class="token">
+                      <div class="token__swatch token__swatch--warning"></div>
+                      <div class="token__meta">
+                        <div class="token__name">Warning</div>
+                        <div class="token__value">Muted amber</div>
+                        <div class="token__description">Highlights recoverable issues and cautions.</div>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="stack stack--24">
+                  <h3 class="section-label">Typography &amp; Spacing</h3>
+                  <div class="typography-samples">
+                    <div class="type-sample type-sample--heading">
+                      <div class="type-sample__label">Heading / Serif / 32px</div>
+                      <div class="type-sample__preview">Job Notification System</div>
+                    </div>
+                    <div class="type-sample type-sample--body">
+                      <div class="type-sample__label">Body / Sans / 16–18px</div>
+                      <p class="type-sample__preview">
+                        Notifications should be predictable, calm, and easy to scan. Typography reinforces trust and clarity.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="spacing-scale">
+                    <div class="section-label">Spacing Scale</div>
+                    <ul class="spacing-scale__list">
+                      <li class="spacing-scale__item">
+                        <span class="spacing-scale__token">8px</span>
+                        <span class="spacing-scale__usage">Tight clusters and small gaps</span>
+                      </li>
+                      <li class="spacing-scale__item">
+                        <span class="spacing-scale__token">16px</span>
+                        <span class="spacing-scale__usage">Default padding and gaps</span>
+                      </li>
+                      <li class="spacing-scale__item">
+                        <span class="spacing-scale__token">24px</span>
+                        <span class="spacing-scale__usage">Dense sections and card padding</span>
+                      </li>
+                      <li class="spacing-scale__item">
+                        <span class="spacing-scale__token">40px</span>
+                        <span class="spacing-scale__usage">Section spacing and layout gutters</span>
+                      </li>
+                      <li class="spacing-scale__item">
+                        <span class="spacing-scale__token">64px</span>
+                        <span class="spacing-scale__usage">Major page breaks and breathing room</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card--section">
+            <header class="card__header">
+              <h2 class="card__title">Core Components</h2>
+              <p class="card__subtitle">Buttons, inputs, cards, and states aligned with the system.</p>
+            </header>
+            <div class="card__body">
+              <div class="grid grid--two">
+                <div class="stack stack--24">
+                  <h3 class="section-label">Buttons</h3>
+                  <div class="stack stack--16">
+                    <button class="btn btn--primary">Primary Action</button>
+                    <button class="btn btn--secondary">Secondary Action</button>
+                    <button class="btn btn--ghost">Tertiary / Ghost</button>
+                  </div>
+                  <p class="helper-text">
+                    Primary buttons use solid accent red. Secondary buttons are outlined. All buttons share the same radius,
+                    padding, and motion.
+                  </p>
+                </div>
+                <div class="stack stack--24">
+                  <h3 class="section-label">Inputs</h3>
+                  <div class="stack stack--16">
+                    <label class="field">
+                      <span class="field__label">Label</span>
+                      <input class="field__input" type="text" placeholder="Placeholder text" />
+                      <span class="field__hint">Explain what belongs here in one line.</span>
+                    </label>
+                    <label class="field field--error">
+                      <span class="field__label">Label with error</span>
+                      <input class="field__input" type="text" value="Invalid value" aria-invalid="true" />
+                      <span class="field__error">
+                        We could not understand this value. Use a valid email address like name@company.com.
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid--two grid--stacked">
+                <div class="stack stack--24">
+                  <h3 class="section-label">Cards</h3>
+                  <div class="card card--example">
+                    <div class="card__header">
+                      <h4 class="card__title">Standard Card</h4>
+                    </div>
+                    <div class="card__body">
+                      <p class="card__copy">
+                        Cards group related content, with subtle borders and generous padding. They never use shadows or loud
+                        decoration.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stack stack--24">
+                  <h3 class="section-label">States</h3>
+                  <div class="stack stack--16">
+                    <div class="state-banner state-banner--empty">
+                      <div class="state-banner__title">No notifications configured yet</div>
+                      <p class="state-banner__body">
+                        Start by defining when and how you want to be notified. This keeps the system focused on what matters.
+                      </p>
+                      <button class="btn btn--secondary">Define first notification rule</button>
+                    </div>
+                    <div class="state-banner state-banner--error">
+                      <div class="state-banner__title">We could not load the latest notifications</div>
+                      <p class="state-banner__body">
+                        Something unexpected happened while contacting the server. Check your connection and try again. If
+                        the issue persists, contact support with today&rsquo;s time and your account email.
+                      </p>
+                      <button class="btn btn--primary">Try again</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Secondary Panel (30%) -->
+        <aside class="layout__secondary">
+          <div class="card card--side">
+            <header class="card__header">
+              <h2 class="card__title">Step Overview</h2>
+              <p class="card__subtitle">
+                Confirm that the design system foundation is in place before adding product features.
+              </p>
+            </header>
+            <div class="card__body stack stack--24">
+              <section class="stack stack--16">
+                <h3 class="section-label">What this step includes</h3>
+                <ul class="bullet-list">
+                  <li>Color, type, and spacing tokens</li>
+                  <li>Global layout and structure</li>
+                  <li>Buttons, inputs, cards, and states</li>
+                  <li>Error and empty patterns</li>
+                </ul>
+              </section>
+
+              <section class="stack stack--16">
+                <h3 class="section-label">Copyable prompt</h3>
+                <div class="prompt">
+                  <textarea
+                    id="promptText"
+                    class="prompt__body"
+                    readonly
+                  >Use the existing design tokens, layout, and components only. Do not introduce new colors, fonts, or spacing values.</textarea>
+                  <button class="btn btn--secondary prompt__copy" data-copy-target="promptText">
+                    Copy to clipboard
+                  </button>
+                  <div class="prompt__hint" aria-live="polite"></div>
+                </div>
+              </section>
+
+              <section class="stack stack--16">
+                <h3 class="section-label">Actions</h3>
+                <div class="stack stack--16">
+                  <button class="btn btn--primary">Mark design system as ready</button>
+                  <button class="btn btn--ghost">View component guidelines</button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <!-- Proof Footer -->
+      <footer class="proof-footer">
+        <div class="proof-footer__inner">
+          <div class="proof-footer__label">Delivery Checklist</div>
+          <ul class="proof-footer__list">
+            <li class="proof-footer__item">
+              <span class="proof-footer__box" aria-hidden="true">□</span>
+              <span class="proof-footer__text">UI Built</span>
+            </li>
+            <li class="proof-footer__item">
+              <span class="proof-footer__box" aria-hidden="true">□</span>
+              <span class="proof-footer__text">Logic Working</span>
+            </li>
+            <li class="proof-footer__item">
+              <span class="proof-footer__box" aria-hidden="true">□</span>
+              <span class="proof-footer__text">Test Passed</span>
+            </li>
+            <li class="proof-footer__item">
+              <span class="proof-footer__box" aria-hidden="true">□</span>
+              <span class="proof-footer__text">Deployed</span>
+            </li>
+          </ul>
+        </div>
+      </footer>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+  </html>
+
