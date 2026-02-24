@@ -257,6 +257,15 @@ body {
   margin: 0;
 }
 
+.route-body {
+  max-width: var(--text-max-width);
+}
+
+.landing-lead {
+  margin: 0;
+  font-size: 16px;
+}
+
 .grid {
   display: grid;
   gap: var(--space-24);
