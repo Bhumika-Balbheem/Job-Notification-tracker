@@ -935,6 +935,154 @@ body {
 }
 
 /* ============================================
+   MATCH BADGES
+   ============================================ */
+
+.job-card__score {
+  margin-top: var(--space-8);
+}
+
+.match-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.match-badge--green {
+  background-color: rgba(79, 111, 82, 0.15);
+  color: var(--color-success);
+}
+
+.match-badge--amber {
+  background-color: rgba(194, 138, 26, 0.15);
+  color: var(--color-warning);
+}
+
+.match-badge--neutral {
+  background-color: rgba(0, 0, 0, 0.08);
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.match-badge--grey {
+  background-color: rgba(0, 0, 0, 0.04);
+  color: rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================
+   PREFERENCES BANNER
+   ============================================ */
+
+.preferences-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-16) var(--space-24);
+  background-color: rgba(139, 0, 0, 0.06);
+  border: 1px solid rgba(139, 0, 0, 0.12);
+  border-radius: var(--radius-regular);
+  margin-bottom: var(--space-24);
+}
+
+.preferences-banner__icon {
+  font-size: 20px;
+}
+
+.preferences-banner__text {
+  flex: 1;
+  font-size: 14px;
+}
+
+/* ============================================
+   FILTER TOGGLE
+   ============================================ */
+
+.filter-bar__toggle {
+  padding-top: var(--space-16);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  margin-top: var(--space-16);
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.toggle-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-accent);
+}
+
+/* ============================================
+   PREFERENCES FORM
+   ============================================ */
+
+.preferences-form {
+  max-width: 600px;
+}
+
+.preferences-form__actions {
+  display: flex;
+  gap: var(--space-16);
+  margin-top: var(--space-8);
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-8) 0;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-accent);
+}
+
+.slider {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.1);
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  cursor: pointer;
+}
+
+.slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  cursor: pointer;
+  border: none;
+}
+
+/* ============================================
    RESPONSIVE
    ============================================ */
 
