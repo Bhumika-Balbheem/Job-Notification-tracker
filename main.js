@@ -852,6 +852,8 @@ const JOBS_DATA = [
 const STORAGE_KEY = "jobTracker_savedJobs";
 const PREFERENCES_KEY = "jobTrackerPreferences";
 const DIGEST_KEY_PREFIX = "jobTrackerDigest_";
+const STATUS_KEY = "jobTrackerStatus";
+const STATUS_HISTORY_KEY = "jobTrackerStatusHistory";
 
 function getSavedJobs() {
   const saved = localStorage.getItem(STORAGE_KEY);
@@ -877,6 +879,67 @@ function unsaveJob(jobId) {
 
 function isJobSaved(jobId) {
   return getSavedJobs().includes(jobId);
+}
+
+// ============================================
+// STATUS UTILITIES
+// ============================================
+
+function getJobStatuses() {
+  const statuses = localStorage.getItem(STATUS_KEY);
+  return statuses ? JSON.parse(statuses) : {};
+}
+
+function getJobStatus(jobId) {
+  const statuses = getJobStatuses();
+  return statuses[jobId] || "Not Applied";
+}
+
+function setJobStatus(jobId, status) {
+  const statuses = getJobStatuses();
+  const oldStatus = statuses[jobId];
+  statuses[jobId] = status;
+  localStorage.setItem(STATUS_KEY, JSON.stringify(statuses));
+  
+  // Record status change in history
+  if (oldStatus !== status) {
+    recordStatusChange(jobId, status);
+  }
+}
+
+function recordStatusChange(jobId, status) {
+  const history = getStatusHistory();
+  const job = JOBS_DATA.find(j => j.id === jobId);
+  if (!job) return;
+  
+  history.unshift({
+    jobId: jobId,
+    title: job.title,
+    company: job.company,
+    status: status,
+    date: new Date().toISOString()
+  });
+  
+  // Keep only last 20 updates
+  if (history.length > 20) {
+    history.pop();
+  }
+  
+  localStorage.setItem(STATUS_HISTORY_KEY, JSON.stringify(history));
+}
+
+function getStatusHistory() {
+  const history = localStorage.getItem(STATUS_HISTORY_KEY);
+  return history ? JSON.parse(history) : [];
+}
+
+function getStatusColor(status) {
+  switch (status) {
+    case "Applied": return "blue";
+    case "Rejected": return "red";
+    case "Selected": return "green";
+    default: return "neutral";
+  }
 }
 
 // ============================================
@@ -1011,7 +1074,8 @@ let currentFilters = {
   experience: "",
   source: "",
   sort: "latest",
-  showOnlyMatches: false
+  showOnlyMatches: false,
+  status: ""
 };
 
 // ============================================
@@ -1124,6 +1188,11 @@ function filterJobs() {
     if (currentFilters.experience && job.experience !== currentFilters.experience) return false;
     // Source filter
     if (currentFilters.source && job.source !== currentFilters.source) return false;
+    // Status filter
+    if (currentFilters.status) {
+      const jobStatus = getJobStatus(job.id);
+      if (jobStatus !== currentFilters.status) return false;
+    }
     // Show only matches filter
     if (currentFilters.showOnlyMatches && prefs) {
       const score = calculateMatchScore(job);
@@ -1167,6 +1236,8 @@ function createJobCard(job) {
   const matchScore = calculateMatchScore(job);
   const scoreColor = getMatchScoreColor(matchScore);
   const showScore = hasPreferences();
+  const status = getJobStatus(job.id);
+  const statusColor = getStatusColor(status);
   
   return `
     <div class="job-card" data-job-id="${job.id}">
@@ -1188,6 +1259,15 @@ function createJobCard(job) {
         <span class="job-card__posted">${formatPostedTime(job.postedDaysAgo)}</span>
       </div>
       ${showScore ? `<div class="job-card__score"><span class="match-badge match-badge--${scoreColor}">${matchScore}% match</span></div>` : ''}
+      <div class="job-card__status">
+        <span class="status-badge status-badge--${statusColor}">${status}</span>
+        <select class="status-select" data-action="status" data-job-id="${job.id}">
+          <option value="Not Applied" ${status === 'Not Applied' ? 'selected' : ''}>Not Applied</option>
+          <option value="Applied" ${status === 'Applied' ? 'selected' : ''}>Applied</option>
+          <option value="Rejected" ${status === 'Rejected' ? 'selected' : ''}>Rejected</option>
+          <option value="Selected" ${status === 'Selected' ? 'selected' : ''}>Selected</option>
+        </select>
+      </div>
       <div class="job-card__actions">
         <button class="btn btn--secondary btn--sm" data-action="view" data-job-id="${job.id}">View</button>
         <button class="btn ${saved ? 'btn--primary' : 'btn--ghost'} btn--sm" data-action="save" data-job-id="${job.id}">
@@ -1229,6 +1309,13 @@ function createFilterBar() {
           <select class="field__input" id="filterSource">
             <option value="">All Sources</option>
             ${sources.map(src => `<option value="${src}" ${currentFilters.source === src ? 'selected' : ''}>${src}</option>`).join('')}
+          </select>
+          <select class="field__input" id="filterStatus">
+            <option value="">All Status</option>
+            <option value="Not Applied" ${currentFilters.status === 'Not Applied' ? 'selected' : ''}>Not Applied</option>
+            <option value="Applied" ${currentFilters.status === 'Applied' ? 'selected' : ''}>Applied</option>
+            <option value="Rejected" ${currentFilters.status === 'Rejected' ? 'selected' : ''}>Rejected</option>
+            <option value="Selected" ${currentFilters.status === 'Selected' ? 'selected' : ''}>Selected</option>
           </select>
           <select class="field__input" id="filterSort">
             <option value="latest" ${currentFilters.sort === 'latest' ? 'selected' : ''}>Latest First</option>
@@ -1316,6 +1403,7 @@ function handleFilterChange() {
   currentFilters.mode = document.getElementById("filterMode")?.value || "";
   currentFilters.experience = document.getElementById("filterExperience")?.value || "";
   currentFilters.source = document.getElementById("filterSource")?.value || "";
+  currentFilters.status = document.getElementById("filterStatus")?.value || "";
   currentFilters.sort = document.getElementById("filterSort")?.value || "latest";
   currentFilters.showOnlyMatches = document.getElementById("showOnlyMatches")?.checked || false;
   
@@ -1590,6 +1678,33 @@ function renderDigest() {
     `;
   }).join('');
   
+  // Get recent status updates
+  const statusHistory = getStatusHistory().slice(0, 5);
+  const statusUpdatesHtml = statusHistory.length > 0 ? `
+    <div class="digest-status-updates">
+      <h3 class="digest-status-updates__title">Recent Status Updates</h3>
+      <div class="digest-status-list">
+        ${statusHistory.map(update => {
+          const statusColor = getStatusColor(update.status);
+          const updateDate = new Date(update.date).toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric'
+          });
+          return `
+            <div class="digest-status-item">
+              <div class="digest-status-item__info">
+                <span class="digest-status-item__title">${update.title}</span>
+                <span class="digest-status-item__company">${update.company}</span>
+              </div>
+              <span class="status-badge status-badge--${statusColor}">${update.status}</span>
+              <span class="digest-status-item__date">${updateDate}</span>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  ` : '';
+  
   return `
     <div class="route-body">
       <div class="digest-container">
@@ -1600,6 +1715,7 @@ function renderDigest() {
         <div class="digest-jobs">
           ${jobsHtml}
         </div>
+        ${statusUpdatesHtml}
         <div class="digest-footer">
           <p>This digest was generated based on your preferences.</p>
           <p class="digest-note">Demo Mode: Daily 9AM trigger simulated manually.</p>
@@ -1796,7 +1912,7 @@ function renderRoute(pathname, options) {
 }
 
 function attachFilterListeners() {
-  const filterIds = ["filterKeyword", "filterLocation", "filterMode", "filterExperience", "filterSource", "filterSort"];
+  const filterIds = ["filterKeyword", "filterLocation", "filterMode", "filterExperience", "filterSource", "filterStatus", "filterSort"];
   filterIds.forEach(id => {
     const el = document.getElementById(id);
     if (el) {
@@ -1813,6 +1929,11 @@ function attachFilterListeners() {
   if (showOnlyMatchesEl) {
     showOnlyMatchesEl.addEventListener("change", handleFilterChange);
   }
+  
+  // Attach status select listeners
+  document.querySelectorAll('.status-select').forEach(select => {
+    select.addEventListener('change', handleStatusChange);
+  });
   
   // Attach preferences form listeners
   attachPreferencesListeners();
@@ -1921,6 +2042,55 @@ function handleDigestAction(event) {
       createEmailDraft(digest);
     }
   }
+}
+
+function handleStatusChange(event) {
+  const select = event.target;
+  const jobId = select.getAttribute("data-job-id");
+  const newStatus = select.value;
+  
+  if (jobId && newStatus) {
+    setJobStatus(jobId, newStatus);
+    showToast(`Status updated: ${newStatus}`);
+    
+    // Update the badge color
+    const card = select.closest('.job-card');
+    if (card) {
+      const badge = card.querySelector('.status-badge');
+      if (badge) {
+        const color = getStatusColor(newStatus);
+        badge.className = `status-badge status-badge--${color}`;
+        badge.textContent = newStatus;
+      }
+    }
+  }
+}
+
+function showToast(message) {
+  // Remove existing toast
+  const existingToast = document.querySelector('.toast');
+  if (existingToast) {
+    existingToast.remove();
+  }
+  
+  // Create new toast
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.textContent = message;
+  document.body.appendChild(toast);
+  
+  // Animate in
+  requestAnimationFrame(() => {
+    toast.classList.add('toast--visible');
+  });
+  
+  // Remove after 3 seconds
+  setTimeout(() => {
+    toast.classList.remove('toast--visible');
+    setTimeout(() => {
+      toast.remove();
+    }, 300);
+  }, 3000);
 }
 
 document.addEventListener("click", (event) => {

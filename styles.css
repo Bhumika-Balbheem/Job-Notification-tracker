@@ -1248,6 +1248,147 @@ body {
 }
 
 /* ============================================
+   STATUS BADGES
+   ============================================ */
+
+.job-card__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+  padding-top: var(--space-8);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status-badge--neutral {
+  background-color: rgba(0, 0, 0, 0.08);
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.status-badge--blue {
+  background-color: rgba(30, 111, 159, 0.15);
+  color: #1e6f9f;
+}
+
+.status-badge--red {
+  background-color: rgba(139, 0, 0, 0.12);
+  color: var(--color-accent);
+}
+
+.status-badge--green {
+  background-color: rgba(79, 111, 82, 0.15);
+  color: var(--color-success);
+}
+
+.status-select {
+  padding: 4px 8px;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  border-radius: var(--radius-regular);
+  font-size: 13px;
+  background-color: #ffffff;
+  cursor: pointer;
+  min-height: 28px;
+}
+
+.status-select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+/* ============================================
+   TOAST NOTIFICATION
+   ============================================ */
+
+.toast {
+  position: fixed;
+  bottom: var(--space-24);
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background-color: var(--color-text);
+  color: #ffffff;
+  padding: var(--space-12) var(--space-24);
+  border-radius: var(--radius-regular);
+  font-size: 14px;
+  z-index: 1000;
+  opacity: 0;
+  transition: transform 300ms ease, opacity 300ms ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.toast--visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* ============================================
+   DIGEST STATUS UPDATES
+   ============================================ */
+
+.digest-status-updates {
+  padding: var(--space-24);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.digest-status-updates__title {
+  margin: 0 0 var(--space-16);
+  font-family: var(--font-heading);
+  font-size: 16px;
+  color: var(--color-text);
+}
+
+.digest-status-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.digest-status-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-12);
+  background-color: #ffffff;
+  border-radius: var(--radius-regular);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.digest-status-item__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.digest-status-item__title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.digest-status-item__company {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.digest-status-item__date {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+
+/* ============================================
    RESPONSIVE
    ============================================ */
 
