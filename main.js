@@ -851,6 +851,7 @@ const JOBS_DATA = [
 
 const STORAGE_KEY = "jobTracker_savedJobs";
 const PREFERENCES_KEY = "jobTrackerPreferences";
+const DIGEST_KEY_PREFIX = "jobTrackerDigest_";
 
 function getSavedJobs() {
   const saved = localStorage.getItem(STORAGE_KEY);
@@ -904,6 +905,99 @@ function getDefaultPreferences() {
     skills: "",
     minMatchScore: 40
   };
+}
+
+// ============================================
+// DIGEST UTILITIES
+// ============================================
+
+function getTodayDateString() {
+  const today = new Date();
+  return today.toISOString().split('T')[0];
+}
+
+function getDigestKey(date) {
+  return `${DIGEST_KEY_PREFIX}${date}`;
+}
+
+function getTodayDigest() {
+  const today = getTodayDateString();
+  const digestKey = getDigestKey(today);
+  const digest = localStorage.getItem(digestKey);
+  return digest ? JSON.parse(digest) : null;
+}
+
+function saveDigest(jobs) {
+  const today = getTodayDateString();
+  const digestKey = getDigestKey(today);
+  const digest = {
+    date: today,
+    jobs: jobs.map(job => ({
+      id: job.id,
+      title: job.title,
+      company: job.company,
+      location: job.location,
+      experience: job.experience,
+      matchScore: calculateMatchScore(job),
+      applyUrl: job.applyUrl
+    }))
+  };
+  localStorage.setItem(digestKey, JSON.stringify(digest));
+  return digest;
+}
+
+function generateDigest() {
+  // Get all jobs sorted by matchScore desc, then postedDaysAgo asc
+  const sortedJobs = [...JOBS_DATA].sort((a, b) => {
+    const scoreA = calculateMatchScore(a);
+    const scoreB = calculateMatchScore(b);
+    if (scoreB !== scoreA) {
+      return scoreB - scoreA; // Higher score first
+    }
+    return a.postedDaysAgo - b.postedDaysAgo; // More recent first
+  });
+  
+  // Take top 10
+  const topJobs = sortedJobs.slice(0, 10);
+  return saveDigest(topJobs);
+}
+
+function formatDigestForEmail(digest) {
+  const date = new Date(digest.date).toLocaleDateString('en-US', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+  
+  let content = `Top 10 Jobs For You — 9AM Digest\n`;
+  content += `${date}\n`;
+  content += `="".repeat(50)\n\n`;
+  
+  digest.jobs.forEach((job, index) => {
+    content += `${index + 1}. ${job.title}\n`;
+    content += `   Company: ${job.company}\n`;
+    content += `   Location: ${job.location}\n`;
+    content += `   Experience: ${job.experience}\n`;
+    content += `   Match Score: ${job.matchScore}%\n`;
+    content += `   Apply: ${job.applyUrl}\n\n`;
+  });
+  
+  content += `—\n`;
+  content += `This digest was generated based on your preferences.\n`;
+  
+  return content;
+}
+
+function copyDigestToClipboard(digest) {
+  const text = formatDigestForEmail(digest);
+  return navigator.clipboard.writeText(text);
+}
+
+function createEmailDraft(digest) {
+  const subject = encodeURIComponent("My 9AM Job Digest");
+  const body = encodeURIComponent(formatDigestForEmail(digest));
+  window.location.href = `mailto:?subject=${subject}&body=${body}`;
 }
 
 // ============================================
@@ -1420,6 +1514,109 @@ function renderSaved() {
   `;
 }
 
+function renderDigest() {
+  // Check if preferences are set
+  if (!hasPreferences()) {
+    return `
+      <div class="route-body">
+        <div class="digest-blocking">
+          <div class="digest-blocking__icon">⚙️</div>
+          <h3 class="digest-blocking__title">Set preferences to generate a personalized digest.</h3>
+          <button class="btn btn--primary" data-route-target="/settings">Go to Settings</button>
+        </div>
+      </div>
+    `;
+  }
+  
+  let digest = getTodayDigest();
+  const isGenerated = digest !== null;
+  
+  if (!isGenerated) {
+    // Show generate button
+    return `
+      <div class="route-body">
+        <div class="digest-empty">
+          <div class="digest-empty__icon">📬</div>
+          <h3 class="digest-empty__title">No digest generated yet today.</h3>
+          <p class="digest-empty__text">Generate your personalized job digest based on your preferences.</p>
+          <button class="btn btn--primary" id="generateDigestBtn">Generate Today's 9AM Digest (Simulated)</button>
+          <p class="digest-note">Demo Mode: Daily 9AM trigger simulated manually.</p>
+        </div>
+      </div>
+    `;
+  }
+  
+  // Check if digest has jobs
+  if (digest.jobs.length === 0) {
+    return `
+      <div class="route-body">
+        <div class="digest-empty">
+          <div class="digest-empty__icon">📭</div>
+          <h3 class="digest-empty__title">No matching roles today.</h3>
+          <p class="digest-empty__text">Check again tomorrow for new opportunities.</p>
+          <p class="digest-note">Demo Mode: Daily 9AM trigger simulated manually.</p>
+        </div>
+      </div>
+    `;
+  }
+  
+  // Render digest
+  const date = new Date(digest.date).toLocaleDateString('en-US', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+  
+  const jobsHtml = digest.jobs.map((job, index) => {
+    const scoreColor = getMatchScoreColor(job.matchScore);
+    return `
+      <div class="digest-job">
+        <div class="digest-job__number">${index + 1}</div>
+        <div class="digest-job__content">
+          <h4 class="digest-job__title">${job.title}</h4>
+          <p class="digest-job__company">${job.company}</p>
+          <div class="digest-job__meta">
+            <span>${job.location}</span>
+            <span>•</span>
+            <span>${job.experience}</span>
+          </div>
+          <div class="digest-job__footer">
+            <span class="match-badge match-badge--${scoreColor}">${job.matchScore}% match</span>
+            <button class="btn btn--secondary btn--sm" data-action="apply" data-url="${job.applyUrl}">Apply</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  
+  return `
+    <div class="route-body">
+      <div class="digest-container">
+        <div class="digest-header">
+          <h2 class="digest-header__title">Top 10 Jobs For You — 9AM Digest</h2>
+          <p class="digest-header__date">${date}</p>
+        </div>
+        <div class="digest-jobs">
+          ${jobsHtml}
+        </div>
+        <div class="digest-footer">
+          <p>This digest was generated based on your preferences.</p>
+          <p class="digest-note">Demo Mode: Daily 9AM trigger simulated manually.</p>
+        </div>
+        <div class="digest-actions">
+          <button class="btn btn--secondary" id="copyDigestBtn">
+            <span>Copy Digest to Clipboard</span>
+          </button>
+          <button class="btn btn--primary" id="emailDigestBtn">
+            <span>Create Email Draft</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 document.addEventListener("click", (event) => {
   const button = event.target.closest("[data-copy-target]");
   if (!button) return;
@@ -1480,14 +1677,8 @@ const ROUTES = {
   "/digest": {
     title: "Digest",
     heading: "Daily Digest",
-    subtitle: "This section will be built in the next step.",
-    body: `
-      <div class="route-body">
-        <p class="card__copy">
-          A single, calm summary of new matches delivered at 9AM. In the next step, this page will show your daily job digest.
-        </p>
-      </div>
-    `,
+    subtitle: "Your personalized 9AM job summary.",
+    render: renderDigest,
   },
   "/settings": {
     title: "Settings",
@@ -1703,8 +1894,38 @@ function handleClearPreferences() {
   }
 }
 
+function handleDigestAction(event) {
+  const button = event.target.closest("#generateDigestBtn, #copyDigestBtn, #emailDigestBtn");
+  if (!button) return;
+  
+  if (button.id === "generateDigestBtn") {
+    event.preventDefault();
+    generateDigest();
+    // Re-render the digest page
+    renderRoute("/digest", { replace: true });
+  } else if (button.id === "copyDigestBtn") {
+    event.preventDefault();
+    const digest = getTodayDigest();
+    if (digest) {
+      copyDigestToClipboard(digest).then(() => {
+        button.textContent = "Copied!";
+        setTimeout(() => {
+          button.innerHTML = "<span>Copy Digest to Clipboard</span>";
+        }, 2000);
+      });
+    }
+  } else if (button.id === "emailDigestBtn") {
+    event.preventDefault();
+    const digest = getTodayDigest();
+    if (digest) {
+      createEmailDraft(digest);
+    }
+  }
+}
+
 document.addEventListener("click", (event) => {
   handleJobAction(event);
+  handleDigestAction(event);
 });
 
 document.addEventListener("click", (event) => {
