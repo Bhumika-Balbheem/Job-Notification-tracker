@@ -854,6 +854,7 @@ const PREFERENCES_KEY = "jobTrackerPreferences";
 const DIGEST_KEY_PREFIX = "jobTrackerDigest_";
 const STATUS_KEY = "jobTrackerStatus";
 const STATUS_HISTORY_KEY = "jobTrackerStatusHistory";
+const TEST_STATUS_KEY = "jobTrackerTestStatus";
 
 function getSavedJobs() {
   const saved = localStorage.getItem(STORAGE_KEY);
@@ -940,6 +941,92 @@ function getStatusColor(status) {
     case "Selected": return "green";
     default: return "neutral";
   }
+}
+
+// ============================================
+// TEST CHECKLIST UTILITIES
+// ============================================
+
+const TEST_ITEMS = [
+  {
+    id: "test-01",
+    label: "Preferences persist after refresh",
+    tooltip: "Set preferences on /settings, refresh the page, and verify they are still there."
+  },
+  {
+    id: "test-02",
+    label: "Match score calculates correctly",
+    tooltip: "Check that job cards show match scores based on your preferences. Higher scores indicate better matches."
+  },
+  {
+    id: "test-03",
+    label: "Show only matches toggle works",
+    tooltip: "Enable the toggle on /dashboard and verify only jobs above your threshold are shown."
+  },
+  {
+    id: "test-04",
+    label: "Save job persists after refresh",
+    tooltip: "Save a job on /dashboard, refresh, and check it appears in /saved."
+  },
+  {
+    id: "test-05",
+    label: "Apply opens in new tab",
+    tooltip: "Click Apply on any job card and verify it opens in a new browser tab."
+  },
+  {
+    id: "test-06",
+    label: "Status update persists after refresh",
+    tooltip: "Change a job's status, refresh the page, and verify the status is still set."
+  },
+  {
+    id: "test-07",
+    label: "Status filter works correctly",
+    tooltip: "Use the status filter dropdown to show only jobs with a specific status."
+  },
+  {
+    id: "test-08",
+    label: "Digest generates top 10 by score",
+    tooltip: "Go to /digest, generate a digest, and verify it contains the top 10 highest scoring jobs."
+  },
+  {
+    id: "test-09",
+    label: "Digest persists for the day",
+    tooltip: "Generate a digest, refresh the page, and verify the same digest is shown without regenerating."
+  },
+  {
+    id: "test-10",
+    label: "No console errors on main pages",
+    tooltip: "Open browser DevTools (F12), navigate through all pages, and verify no errors appear in the console."
+  }
+];
+
+function getTestStatus() {
+  const status = localStorage.getItem(TEST_STATUS_KEY);
+  return status ? JSON.parse(status) : {};
+}
+
+function isTestChecked(testId) {
+  const status = getTestStatus();
+  return status[testId] === true;
+}
+
+function setTestChecked(testId, checked) {
+  const status = getTestStatus();
+  status[testId] = checked;
+  localStorage.setItem(TEST_STATUS_KEY, JSON.stringify(status));
+}
+
+function getCheckedCount() {
+  const status = getTestStatus();
+  return Object.values(status).filter(v => v === true).length;
+}
+
+function areAllTestsPassed() {
+  return getCheckedCount() === TEST_ITEMS.length;
+}
+
+function resetTestStatus() {
+  localStorage.removeItem(TEST_STATUS_KEY);
 }
 
 // ============================================
@@ -1733,6 +1820,96 @@ function renderDigest() {
   `;
 }
 
+function renderTestChecklist() {
+  const checkedCount = getCheckedCount();
+  const totalCount = TEST_ITEMS.length;
+  const allPassed = checkedCount === totalCount;
+  
+  const itemsHtml = TEST_ITEMS.map(item => {
+    const isChecked = isTestChecked(item.id);
+    return `
+      <label class="test-checklist__item" title="${item.tooltip}">
+        <input type="checkbox" class="test-checklist__checkbox" data-test-id="${item.id}" ${isChecked ? 'checked' : ''}>
+        <span class="test-checklist__label">${item.label}</span>
+        <span class="test-checklist__tooltip-trigger" title="${item.tooltip}">ⓘ</span>
+      </label>
+    `;
+  }).join('');
+  
+  return `
+    <div class="route-body">
+      <div class="test-checklist-container">
+        <div class="test-summary">
+          <div class="test-summary__score">
+            <span class="test-summary__count">Tests Passed: ${checkedCount} / ${totalCount}</span>
+            ${!allPassed ? `
+              <span class="test-summary__warning">⚠️ Resolve all issues before shipping.</span>
+            ` : `
+              <span class="test-summary__success">✓ All tests passed! Ready to ship.</span>
+            `}
+          </div>
+          <div class="test-summary__progress">
+            <div class="test-summary__progress-bar" style="width: ${(checkedCount / totalCount) * 100}%"></div>
+          </div>
+        </div>
+        
+        <div class="test-checklist">
+          ${itemsHtml}
+        </div>
+        
+        <div class="test-actions">
+          <button class="btn btn--ghost" id="resetTestStatusBtn">Reset Test Status</button>
+          ${allPassed ? `
+            <button class="btn btn--primary" data-route-target="/jt/08-ship">Proceed to Ship</button>
+          ` : ''}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderShip() {
+  // Check if all tests are passed
+  if (!areAllTestsPassed()) {
+    return `
+      <div class="route-body">
+        <div class="ship-locked">
+          <div class="ship-locked__icon">🔒</div>
+          <h3 class="ship-locked__title">Complete all tests before shipping.</h3>
+          <p class="ship-locked__text">All 10 checklist items must be verified before proceeding.</p>
+          <button class="btn btn--primary" data-route-target="/jt/07-test">Go to Test Checklist</button>
+        </div>
+      </div>
+    `;
+  }
+  
+  return `
+    <div class="route-body">
+      <div class="ship-ready">
+        <div class="ship-ready__icon">🚀</div>
+        <h3 class="ship-ready__title">Ready to Ship!</h3>
+        <p class="ship-ready__text">All tests have passed. The application is ready for deployment.</p>
+        <div class="ship-ready__summary">
+          <h4>Test Summary</h4>
+          <ul>
+            <li>✓ Preferences persist after refresh</li>
+            <li>✓ Match score calculates correctly</li>
+            <li>✓ Show only matches toggle works</li>
+            <li>✓ Save job persists after refresh</li>
+            <li>✓ Apply opens in new tab</li>
+            <li>✓ Status update persists after refresh</li>
+            <li>✓ Status filter works correctly</li>
+            <li>✓ Digest generates top 10 by score</li>
+            <li>✓ Digest persists for the day</li>
+            <li>✓ No console errors on main pages</li>
+          </ul>
+        </div>
+        <button class="btn btn--primary" data-route-target="/dashboard">Back to Dashboard</button>
+      </div>
+    </div>
+  `;
+}
+
 document.addEventListener("click", (event) => {
   const button = event.target.closest("[data-copy-target]");
   if (!button) return;
@@ -1813,6 +1990,18 @@ const ROUTES = {
         </p>
       </div>
     `,
+  },
+  "/jt/07-test": {
+    title: "Test Checklist",
+    heading: "Built-In Test Checklist",
+    subtitle: "Verify all features before shipping.",
+    render: renderTestChecklist,
+  },
+  "/jt/08-ship": {
+    title: "Ship",
+    heading: "Ready to Ship",
+    subtitle: "Deployment readiness check.",
+    render: renderShip,
   },
   "404": {
     title: "Page Not Found",
@@ -1937,6 +2126,21 @@ function attachFilterListeners() {
   
   // Attach preferences form listeners
   attachPreferencesListeners();
+  
+  // Attach test checklist listeners
+  attachTestChecklistListeners();
+}
+
+function attachTestChecklistListeners() {
+  const checklist = document.querySelector('.test-checklist');
+  if (checklist) {
+    checklist.addEventListener('change', handleTestChecklistChange);
+  }
+  
+  const resetBtn = document.getElementById('resetTestStatusBtn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', handleResetTestStatus);
+  }
 }
 
 function attachPreferencesListeners() {
@@ -2091,6 +2295,75 @@ function showToast(message) {
       toast.remove();
     }, 300);
   }, 3000);
+}
+
+function handleTestChecklistChange(event) {
+  const checkbox = event.target.closest('.test-checklist__checkbox');
+  if (!checkbox) return;
+  
+  const testId = checkbox.getAttribute('data-test-id');
+  const isChecked = checkbox.checked;
+  
+  if (testId) {
+    setTestChecked(testId, isChecked);
+    
+    // Update the UI without full re-render
+    const checkedCount = getCheckedCount();
+    const totalCount = TEST_ITEMS.length;
+    const allPassed = checkedCount === totalCount;
+    
+    // Update counter
+    const counterEl = document.querySelector('.test-summary__count');
+    if (counterEl) {
+      counterEl.textContent = `Tests Passed: ${checkedCount} / ${totalCount}`;
+    }
+    
+    // Update warning/success message
+    const messageEl = document.querySelector('.test-summary__score');
+    if (messageEl) {
+      const warningEl = messageEl.querySelector('.test-summary__warning, .test-summary__success');
+      if (warningEl) {
+        if (allPassed) {
+          warningEl.className = 'test-summary__success';
+          warningEl.textContent = '✓ All tests passed! Ready to ship.';
+        } else {
+          warningEl.className = 'test-summary__warning';
+          warningEl.textContent = '⚠️ Resolve all issues before shipping.';
+        }
+      }
+    }
+    
+    // Update progress bar
+    const progressBar = document.querySelector('.test-summary__progress-bar');
+    if (progressBar) {
+      progressBar.style.width = `${(checkedCount / totalCount) * 100}%`;
+    }
+    
+    // Show/hide Proceed to Ship button
+    const actionsEl = document.querySelector('.test-actions');
+    if (actionsEl && allPassed) {
+      const existingShipBtn = actionsEl.querySelector('[data-route-target="/jt/08-ship"]');
+      if (!existingShipBtn) {
+        const shipBtn = document.createElement('button');
+        shipBtn.className = 'btn btn--primary';
+        shipBtn.setAttribute('data-route-target', '/jt/08-ship');
+        shipBtn.textContent = 'Proceed to Ship';
+        actionsEl.appendChild(shipBtn);
+      }
+    } else if (actionsEl && !allPassed) {
+      const shipBtn = actionsEl.querySelector('[data-route-target="/jt/08-ship"]');
+      if (shipBtn) {
+        shipBtn.remove();
+      }
+    }
+  }
+}
+
+function handleResetTestStatus() {
+  resetTestStatus();
+  // Re-render the page
+  renderRoute("/jt/07-test", { replace: true });
+  showToast("Test status reset");
 }
 
 document.addEventListener("click", (event) => {
