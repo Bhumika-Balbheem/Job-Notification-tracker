@@ -606,6 +606,338 @@ body {
   font-size: 16px;
 }
 
+/* ============================================
+   JOB CARDS
+   ============================================ */
+
+.jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-24);
+  margin-top: var(--space-24);
+}
+
+.job-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius-regular);
+  padding: var(--space-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  transition: border-color var(--transition-standard);
+}
+
+.job-card:hover {
+  border-color: rgba(139, 0, 0, 0.3);
+}
+
+.job-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.job-card__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  color: var(--color-text);
+}
+
+.job-card__company {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.job-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.job-card__separator {
+  color: rgba(0, 0, 0, 0.3);
+}
+
+.job-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  font-size: 13px;
+}
+
+.job-card__experience {
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.job-card__salary {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.job-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: var(--space-16);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.job-card__posted {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.job-card__actions {
+  display: flex;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge--linkedin {
+  background-color: #0077b5;
+  color: #ffffff;
+}
+
+.badge--naukri {
+  background-color: #1a5276;
+  color: #ffffff;
+}
+
+.badge--indeed {
+  background-color: #21618c;
+  color: #ffffff;
+}
+
+/* ============================================
+   FILTER BAR
+   ============================================ */
+
+.filter-bar {
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius-regular);
+  padding: var(--space-16);
+}
+
+.filter-bar__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.filter-bar__search {
+  width: 100%;
+}
+
+.filter-bar__search input {
+  width: 100%;
+}
+
+.filter-bar__dropdowns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.filter-bar__dropdowns select {
+  min-width: 140px;
+  flex: 1;
+}
+
+/* ============================================
+   MODAL
+   ============================================ */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-24);
+  z-index: 1000;
+}
+
+.modal {
+  background-color: #ffffff;
+  border-radius: var(--radius-regular);
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: var(--space-24);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.modal__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  padding-right: var(--space-16);
+}
+
+.modal__close {
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: rgba(0, 0, 0, 0.5);
+  line-height: 1;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-regular);
+  transition: background-color var(--transition-standard);
+}
+
+.modal__close:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.modal__body {
+  padding: var(--space-24);
+}
+
+.modal__company {
+  font-size: 16px;
+  color: rgba(0, 0, 0, 0.7);
+  margin-bottom: var(--space-8);
+}
+
+.modal__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.6);
+  margin-bottom: var(--space-24);
+}
+
+.modal__section {
+  margin-bottom: var(--space-24);
+}
+
+.modal__section h4 {
+  margin: 0 0 var(--space-8);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.modal__section p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(0, 0, 0, 0.8);
+}
+
+.modal__posted {
+  margin-left: var(--space-16);
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-16);
+  padding: var(--space-16) var(--space-24);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.skill-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  background-color: rgba(139, 0, 0, 0.08);
+  color: var(--color-accent);
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-64) var(--space-24);
+  text-align: center;
+  grid-column: 1 / -1;
+}
+
+.empty-state__icon {
+  font-size: 48px;
+  margin-bottom: var(--space-16);
+  opacity: 0.5;
+}
+
+.empty-state__title {
+  margin: 0 0 var(--space-8);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.empty-state__text {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================
+   BUTTON SIZES
+   ============================================ */
+
+.btn--sm {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
 @media (max-width: 960px) {
   .layout {
     grid-template-columns: 1fr;
@@ -665,6 +997,22 @@ body {
 
   .proof-footer__list {
     flex-wrap: wrap;
+  }
+
+  .jobs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-bar__dropdowns {
+    flex-direction: column;
+  }
+
+  .filter-bar__dropdowns select {
+    width: 100%;
+  }
+
+  .modal-overlay {
+    padding: var(--space-16);
   }
 }
 

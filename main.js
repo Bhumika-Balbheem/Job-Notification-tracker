@@ -1,3 +1,1191 @@
+// ============================================
+// JOB DATASET - 60 Realistic Indian Tech Jobs
+// ============================================
+
+const JOBS_DATA = [
+  {
+    id: "job-001",
+    title: "SDE Intern",
+    company: "Infosys",
+    location: "Bengaluru",
+    mode: "Hybrid",
+    experience: "Fresher",
+    skills: ["Java", "Python", "Data Structures", "SQL"],
+    source: "LinkedIn",
+    postedDaysAgo: 2,
+    salaryRange: "₹25k–₹35k/month Internship",
+    applyUrl: "https://careers.infosys.com/jobs/sde-intern-blr-001",
+    description: "Join India's leading IT services company as a Software Development Engineer Intern. You will work on real client projects, learn enterprise-grade development practices, and gain exposure to agile methodologies. Mentorship from senior engineers and potential full-time conversion based on performance."
+  },
+  {
+    id: "job-002",
+    title: "Graduate Engineer Trainee",
+    company: "TCS",
+    location: "Hyderabad",
+    mode: "Onsite",
+    experience: "Fresher",
+    skills: ["C++", "Java", "Communication", "Problem Solving"],
+    source: "Naukri",
+    postedDaysAgo: 1,
+    salaryRange: "3–5 LPA",
+    applyUrl: "https://www.tcs.com/careers/get-graduate-trainee-hyd",
+    description: "TCS is hiring fresh engineering graduates for their prestigious training program. Selected candidates undergo comprehensive technical training before deployment to client projects. Excellent career growth trajectory with opportunities in cloud, AI, and digital transformation projects."
+  },
+  {
+    id: "job-003",
+    title: "Junior Backend Developer",
+    company: "Wipro",
+    location: "Pune",
+    mode: "Hybrid",
+    experience: "0-1",
+    skills: ["Node.js", "Express", "MongoDB", "REST APIs"],
+    source: "Indeed",
+    postedDaysAgo: 3,
+    salaryRange: "4–6 LPA",
+    applyUrl: "https://careers.wipro.com/junior-backend-pune-003",
+    description: "Build scalable backend services for global clients at Wipro. You will design and implement RESTful APIs, work with NoSQL databases, and collaborate with cross-functional teams. Ideal for developers with foundational backend knowledge seeking enterprise exposure."
+  },
+  {
+    id: "job-004",
+    title: "Frontend Intern",
+    company: "Accenture",
+    location: "Gurugram",
+    mode: "Remote",
+    experience: "Fresher",
+    skills: ["HTML", "CSS", "JavaScript", "React"],
+    source: "LinkedIn",
+    postedDaysAgo: 0,
+    salaryRange: "₹20k–₹30k/month Internship",
+    applyUrl: "https://www.accenture.com/in-en/careers/frontend-intern-gurugram",
+    description: "Work remotely with Accenture's digital team on cutting-edge web applications. Learn modern frontend frameworks, accessibility standards, and responsive design principles. Great opportunity to build a portfolio while working on projects for Fortune 500 clients."
+  },
+  {
+    id: "job-005",
+    title: "QA Intern",
+    company: "Capgemini",
+    location: "Chennai",
+    mode: "Onsite",
+    experience: "Fresher",
+    skills: ["Manual Testing", "Selenium", "JIRA", "Test Cases"],
+    source: "Naukri",
+    postedDaysAgo: 5,
+    salaryRange: "₹18k–₹25k/month Internship",
+    applyUrl: "https://www.capgemini.com/in-en/careers/qa-intern-chennai",
+    description: "Start your quality assurance career at Capgemini. Learn both manual and automated testing methodologies, work with industry-standard tools, and ensure software quality for enterprise applications. Comprehensive training program included."
+  },
+  {
+    id: "job-006",
+    title: "Data Analyst Intern",
+    company: "Cognizant",
+    location: "Kolkata",
+    mode: "Hybrid",
+    experience: "Fresher",
+    skills: ["SQL", "Python", "Excel", "Data Visualization"],
+    source: "Indeed",
+    postedDaysAgo: 4,
+    salaryRange: "₹22k–₹28k/month Internship",
+    applyUrl: "https://careers.cognizant.com/data-analyst-intern-kol",
+    description: "Analyze business data and generate actionable insights at Cognizant. Work with SQL databases, create dashboards, and support data-driven decision making. Perfect for statistics and mathematics graduates passionate about data."
+  },
+  {
+    id: "job-007",
+    title: "Java Developer (0-1)",
+    company: "IBM",
+    location: "Bengaluru",
+    mode: "Hybrid",
+    experience: "0-1",
+    skills: ["Java", "Spring Boot", "Microservices", "Git"],
+    source: "LinkedIn",
+    postedDaysAgo: 1,
+    salaryRange: "6–10 LPA",
+    applyUrl: "https://www.ibm.com/careers/in-en/java-developer-blr",
+    description: "Join IBM's software development team building enterprise Java applications. Work with Spring Boot, microservices architecture, and cloud-native technologies. Strong focus on code quality, testing, and continuous integration practices."
+  },
+  {
+    id: "job-008",
+    title: "Python Developer (Fresher)",
+    company: "Oracle",
+    location: "Hyderabad",
+    mode: "Onsite",
+    experience: "Fresher",
+    skills: ["Python", "Django", "PostgreSQL", "Docker"],
+    source: "Naukri",
+    postedDaysAgo: 6,
+    salaryRange: "5–8 LPA",
+    applyUrl: "https://careers.oracle.com/python-fresher-hyd",
+    description: "Develop Python-based applications and automation tools at Oracle. Work on database technologies, web frameworks, and cloud infrastructure. Ideal for candidates with strong Python fundamentals and eagerness to learn enterprise systems."
+  },
+  {
+    id: "job-009",
+    title: "React Developer (1-3)",
+    company: "SAP",
+    location: "Pune",
+    mode: "Remote",
+    experience: "1-3",
+    skills: ["React", "Redux", "TypeScript", "Jest"],
+    source: "LinkedIn",
+    postedDaysAgo: 2,
+    salaryRange: "10–18 LPA",
+    applyUrl: "https://jobs.sap.com/react-developer-pune",
+    description: "Build modern web interfaces for SAP's enterprise products. Work with React ecosystem, implement state management solutions, and ensure high test coverage. Remote-friendly culture with flexible working hours."
+  },
+  {
+    id: "job-010",
+    title: "SDE Intern",
+    company: "Dell",
+    location: "Bengaluru",
+    mode: "Hybrid",
+    experience: "Fresher",
+    skills: ["C#", ".NET", "Azure", "SQL Server"],
+    source: "Indeed",
+    postedDaysAgo: 3,
+    salaryRange: "₹28k–₹40k/month Internship",
+    applyUrl: "https://jobs.dell.com/sde-intern-bengaluru",
+    description: "Intern with Dell's engineering team working on cloud-based solutions. Gain hands-on experience with Microsoft stack technologies, agile development, and enterprise software lifecycle. High conversion rate to full-time roles."
+  },
+  {
+    id: "job-011",
+    title: "Frontend Developer",
+    company: "Amazon",
+    location: "Hyderabad",
+    mode: "Onsite",
+    experience: "0-1",
+    skills: ["JavaScript", "React", "CSS", "Webpack"],
+    source: "LinkedIn",
+    postedDaysAgo: 0,
+    salaryRange: "8–12 LPA",
+    applyUrl: "https://www.amazon.jobs/en/jobs/frontend-hyd-011",
+    description: "Create customer-facing interfaces for Amazon's e-commerce platform. Work on high-traffic applications, optimize performance, and implement A/B testing. Fast-paced environment with exceptional learning opportunities."
+  },
+  {
+    id: "job-012",
+    title: "Backend Engineer",
+    company: "Flipkart",
+    location: "Bengaluru",
+    mode: "Hybrid",
+    experience: "1-3",
+    skills: ["Java", "Spring", "Kafka", "Redis"],
+    source: "Naukri",
+    postedDaysAgo: 1,
+    salaryRange: "12–20 LPA",
+    applyUrl: "https://www.flipkartcareers.com/backend-engineer-blur",
+    description: "Build scalable systems powering India's largest e-commerce platform. Work on distributed systems, handle millions of requests, and solve complex engineering challenges. Competitive compensation and stock options."
+  },
+  {
+    id: "job-013",
+    title: "Data Engineer Intern",
+    company: "Swiggy",
+    location: "Bengaluru",
+    mode: "Remote",
+    experience: "Fresher",
+    skills: ["Python", "SQL", "Airflow", "BigQuery"],
+    source: "LinkedIn",
+    postedDaysAgo: 4,
+    salaryRange: "₹30k–₹45k/month Internship",
+    applyUrl: "https://careers.swiggy.com/data-engineer-intern",
+    description: "Join Swiggy's data team building pipelines for food delivery analytics. Work with modern data stack, cloud warehouses, and real-time streaming. Great exposure to high-scale data problems in the on-demand economy."
+  },
+  {
+    id: "job-014",
+    title: "Software Engineer",
+    company: "Razorpay",
+    location: "Bengaluru",
+    mode: "Hybrid",
+    experience: "0-1",
+    skills: ["Node.js", "React", "PostgreSQL", "AWS"],
+    source: "Indeed",
+    postedDaysAgo: 2,
+    salaryRange: "8–14 LPA",
+    applyUrl: "https://razorpay.com/jobs/software-engineer-fresher",
+    description: "Build fintech solutions powering payments for millions of Indian businesses. Work on secure, scalable systems handling financial transactions. Fast-growing startup environment with significant ownership and impact."
+  },
+  {
+    id: "job-015",
+    title: "Android Developer",
+    company: "PhonePe",
+    location: "Bengaluru",
+    mode: "Onsite",
+    experience: "1-3",
+    skills: ["Kotlin", "Android SDK", "MVVM", "Coroutines"],
+    source: "Naukri",
+    postedDaysAgo: 3,
+    salaryRange: "12–18 LPA",
+    applyUrl: "https://www.phonepe.com/careers/android-developer",
+    description: "Develop Android apps for India's leading digital payments platform. Work on UPI integration, security features, and performance optimization. Join a team building products used by hundreds of millions."
+  },
+  {
+    id: "job-016",
+    title: "QA Engineer",
+    company: "Paytm",
+    location: "Noida",
+    mode: "Hybrid",
+    experience: "0-1",
+    skills: ["Selenium", "Java", "TestNG", "API Testing"],
+    source: "LinkedIn",
+    postedDaysAgo: 5,
+    salaryRange: "5–9 LPA",
+    applyUrl: "https://paytm.com/careers/qa-engineer-noida",
+    description: "Ensure quality of Paytm's super app serving millions of users. Write automated test suites, perform API testing, and maintain CI/CD pipelines. Opportunity to work across multiple product verticals."
+  },
+  {
+    id: "job-017",
+    title: "Full Stack Developer",
+    company: "Zoho",
+    location: "Chennai",
+    mode: "Onsite",
+    experience: "0-1",
+    skills: ["Java", "JavaScript", "MySQL", "Servlet"],
+    source: "Indeed",
+    postedDaysAgo: 1,
+    salaryRange: "6–10 LPA",
+    applyUrl: "https://www.zoho.com/careers/fullstack-developer-chennai",
+    description: "Build business software products at one of India's most respected product companies. Work end-to-end on features, from database design to UI implementation. No-meeting culture focused on deep work."
+  },
+  {
+    id: "job-018",
+    title: "Frontend Engineer",
+    company: "Freshworks",
+    location: "Chennai",
+    mode: "Hybrid",
+    experience: "1-3",
+    skills: ["React", "Ember.js", "CSS", "Accessibility"],
+    source: "LinkedIn",
+    postedDaysAgo: 2,
+    salaryRange: "10–16 LPA",
+    applyUrl: "https://www.freshworks.com/company/careers/frontend-chennai",
+    description: "Create delightful user experiences for Freshworks' SaaS products. Work on design systems, component libraries, and accessibility standards. Product-focused engineering with emphasis on UX quality."
+  },
+  {
+    id: "job-019",
+    title: "Backend Intern",
+    company: "Juspay",
+    location: "Bengaluru",
+    mode: "Onsite",
+    experience: "Fresher",
+    skills: ["Haskell", "PureScript", "Functional Programming", "Nix"],
+    source: "Naukri",
+    postedDaysAgo: 7,
+    salaryRange: "₹35k–₹50k/month Internship",
+    applyUrl: "https://www.juspay.in/careers/backend-intern",
+    description: "Learn functional programming while building payment infrastructure. Juspay uses Haskell and PureScript for high-assurance systems. Unique opportunity for candidates interested in functional programming paradigms."
+  },
+  {
+    id: "job-020",
+    title: "iOS Developer",
+    company: "CRED",
+    location: "Bengaluru",
+    mode: "Hybrid",
+    experience: "1-3",
+    skills: ["Swift", "UIKit", "SwiftUI", "Core Data"],
+    source: "LinkedIn",
+    postedDaysAgo: 0,
+    salaryRange: "15–25 LPA",
+    applyUrl: "https://cred.club/careers/ios-developer",
+    description: "Build premium iOS experiences for CRED's members. Work on fintech features with exceptional design polish. High-growth environment with focus on code quality and user delight."
+  },
+  {
+    id: "job-021",
+    title: "DevOps Engineer",
+    company: "TechNova Solutions",
+    location: "Pune",
+    mode: "Remote",
+    experience: "0-1",
+    skills: ["Docker", "Kubernetes", "AWS", "Terraform"],
+    source: "Indeed",
+    postedDaysAgo: 3,
+    salaryRange: "5–9 LPA",
+    applyUrl: "https://technova.com/careers/devops-engineer",
+    description: "Manage cloud infrastructure and CI/CD pipelines for growing tech company. Work with containerization, infrastructure as code, and monitoring tools. Remote-first culture with flexible schedules."
+  },
+  {
+    id: "job-022",
+    title: "Machine Learning Intern",
+    company: "DataMind AI",
+    location: "Hyderabad",
+    mode: "Hybrid",
+    experience: "Fresher",
+    skills: ["Python", "TensorFlow", "Scikit-learn", "Pandas"],
+    source: "Naukri",
+    postedDaysAgo: 4,
+    salaryRange: "₹25k–₹40k/month Internship",
+    applyUrl: "https://datamind.ai/careers/ml-intern",
+    description: "Work on cutting-edge ML models for computer vision and NLP applications. Learn from experienced data scientists and contribute to production AI systems. Research-oriented environment with publication opportunities."
+  },
+  {
+    id: "job-023",
+    title: "UI/UX Designer",
+    company: "PixelCraft Studios",
+    location: "Mumbai",
+    mode: "Onsite",
+    experience: "0-1",
+    skills: ["Figma", "Adobe XD", "Prototyping", "User Research"],
+    source: "LinkedIn",
+    postedDaysAgo: 2,
+    salaryRange: "4–7 LPA",
+    applyUrl: "https://pixelcraft.in/careers/uiux-designer",
+    description: "Design beautiful interfaces for web and mobile applications. Conduct user research, create wireframes, and build interactive prototypes. Collaborative studio environment with diverse client projects."
+  },
+  {
+    id: "job-024",
+    title: "Cloud Engineer",
+    company: "CloudFirst Technologies",
+    location: "Gurugram",
+    mode: "Hybrid",
+    experience: "1-3",
+    skills: ["AWS", "Azure", "Python", "CloudFormation"],
+    source: "Indeed",
+    postedDaysAgo: 5,
+    salaryRange: "8–14 LPA",
+    applyUrl: "https://cloudfirst.tech/careers/cloud-engineer",
+    description: "Architect and manage cloud solutions for enterprise clients. Design scalable infrastructure, implement security best practices, and optimize cloud costs. Multi-cloud environment with certification support."
+  },
+  {
+    id: "job-025",
+    title: "SDET",
+    company: "QualityFirst Systems",
+    location: "Chennai",
+    mode: "Onsite",
+    experience: "1-3",
+    skills: ["Java", "Selenium", "Cucumber", "CI/CD"],
+    source: "Naukri",
+    postedDaysAgo: 1,
+    salaryRange: "7–12 LPA",
+    applyUrl: "https://qualityfirst.io/careers/sdet",
+    description: "Build test automation frameworks and ensure software quality. Work on BDD practices, continuous testing, and quality gates. Strong engineering culture with emphasis on test-driven development."
+  },
+  {
+    id: "job-026",
+    title: "Technical Writer",
+    company: "DocuTech India",
+    location: "Remote",
+    mode: "Remote",
+    experience: "0-1",
+    skills: ["Technical Writing", "Markdown", "API Documentation", "Git"],
+    source: "LinkedIn",
+    postedDaysAgo: 6,
+    salaryRange: "4–7 LPA",
+    applyUrl: "https://docutech.in/careers/technical-writer",
+    description: "Create clear documentation for developer tools and APIs. Work with engineering teams to document features, write tutorials, and maintain knowledge bases. Fully remote position with async communication."
+  },
+  {
+    id: "job-027",
+    title: "Product Analyst",
+    company: "GrowthPulse",
+    location: "Bengaluru",
+    mode: "Hybrid",
+    experience: "0-1",
+    skills: ["SQL", "Excel", "Product Metrics", "A/B Testing"],
+    source: "Indeed",
+    postedDaysAgo: 3,
+    salaryRange: "6–10 LPA",
+    applyUrl: "https://growthpulse.io/careers/product-analyst",
+    description: "Analyze product data and drive growth initiatives. Define metrics, build dashboards, and provide insights for product decisions. Fast-paced startup environment with direct impact on product strategy."
+  },
+  {
+    id: "job-028",
+    title: "Security Engineer",
+    company: "SecureNet Labs",
+    location: "Hyderabad",
+    mode: "Onsite",
+    experience: "1-3",
+    skills: ["Penetration Testing", "Vulnerability Assessment", "Python", "Burp Suite"],
+    source: "Naukri",
+    postedDaysAgo: 4,
+    salaryRange: "8–15 LPA",
+    applyUrl: "https://securenet.io/careers/security-engineer",
+    description: "Protect applications and infrastructure from security threats. Conduct penetration tests, code reviews, and security audits. Work with cutting-edge security tools and methodologies."
+  },
+  {
+    id: "job-029",
+    title: "Blockchain Developer",
+    company: "ChainLogic",
+    location: "Pune",
+    mode: "Remote",
+    experience: "0-1",
+    skills: ["Solidity", "Ethereum", "Web3.js", "Smart Contracts"],
+    source: "LinkedIn",
+    postedDaysAgo: 2,
+    salaryRange: "6–12 LPA",
+    applyUrl: "https://chainlogic.xyz/careers/blockchain-dev",
+    description: "Build decentralized applications and smart contracts. Work on DeFi protocols, NFT platforms, and Web3 infrastructure. Remote-friendly team with global clients and crypto-native culture."
+  },
+  {
+    id: "job-030",
+    title: "Site Reliability Engineer",
+    company: "UpTime Systems",
+    location: "Bengaluru",
+    mode: "Hybrid",
+    experience: "1-3",
+    skills: ["Linux", "Prometheus", "Grafana", "Go"],
+    source: "Indeed",
+    postedDaysAgo: 1,
+    salaryRange: "10–18 LPA",
+    applyUrl: "https://uptimesys.com/careers/sre",
+    description: "Ensure reliability and performance of production systems. Build monitoring solutions, manage incidents, and improve system resilience. Follow SRE best practices from Google-inspired culture."
+  },
+  {
+    id: "job-031",
+    title: "Node.js Developer",
+    company: "ServerScale",
+    location: "Mumbai",
+    mode: "Onsite",
+    experience: "0-1",
+    skills: ["Node.js", "Express", "MongoDB", "Redis"],
+    source: "Naukri",
+    postedDaysAgo: 5,
+    salaryRange: "5–9 LPA",
+    applyUrl: "https://serverscale.io/careers/nodejs-dev",
+    description: "Build high-performance backend services with Node.js. Work on real-time applications, API development, and microservices architecture. Growing company with modern tech stack."
+  },
+  {
+    id: "job-032",
+    title: "Data Scientist",
+    company: "Insight Analytics",
+    location: "Gurugram",
+    mode: "Hybrid",
+    experience: "1-3",
+    skills: ["Python", "R", "Machine Learning", "Statistics"],
+    source: "LinkedIn",
+    postedDaysAgo: 3,
+    salaryRange: "10–18 LPA",
+    applyUrl: "https://insightanalytics.co/careers/data-scientist",
+    description: "Solve complex business problems using data science and ML. Build predictive models, perform statistical analysis, and communicate insights to stakeholders. Consultancy environment with diverse projects."
+  },
+  {
+    id: "job-033",
+    title: "Mobile App Developer",
+    company: "AppVenture",
+    location: "Chennai",
+    mode: "Remote",
+    experience: "0-1",
+    skills: ["Flutter", "Dart", "Firebase", "REST APIs"],
+    source: "Indeed",
+    postedDaysAgo: 4,
+    salaryRange: "5–10 LPA",
+    applyUrl: "https://appventure.dev/careers/mobile-dev",
+    description: "Build cross-platform mobile apps using Flutter framework. Work on consumer-facing applications with beautiful UI/UX. Remote team with focus on work-life balance."
+  },
+  {
+    id: "job-034",
+    title: "Database Administrator",
+    company: "DataVault Solutions",
+    location: "Hyderabad",
+    mode: "Onsite",
+    experience: "1-3",
+    skills: ["Oracle", "PostgreSQL", "Performance Tuning", "Backup & Recovery"],
+    source: "Naukri",
+    postedDaysAgo: 2,
+    salaryRange: "7–13 LPA",
+    applyUrl: "https://datavault.in/careers/dba",
+    description: "Manage and optimize enterprise database systems. Ensure data integrity, implement disaster recovery, and tune performance. Critical role supporting business operations."
+  },
+  {
+    id: "job-035",
+    title: "Systems Engineer",
+    company: "InfraCore Technologies",
+    location: "Pune",
+    mode: "Hybrid",
+    experience: "Fresher",
+    skills: ["Linux", "Shell Scripting", "Networking", "VMware"],
+    source: "LinkedIn",
+    postedDaysAgo: 6,
+    salaryRange: "3–6 LPA",
+    applyUrl: "https://infracore.tech/careers/systems-engineer",
+    description: "Maintain and troubleshoot enterprise IT infrastructure. Work on server administration, network configuration, and virtualization. Great entry point for infrastructure careers."
+  },
+  {
+    id: "job-036",
+    title: "API Developer",
+    company: "Connectify",
+    location: "Bengaluru",
+    mode: "Remote",
+    experience: "1-3",
+    skills: ["GraphQL", "REST", "Node.js", "API Gateway"],
+    source: "Indeed",
+    postedDaysAgo: 1,
+    salaryRange: "9–15 LPA",
+    applyUrl: "https://connectify.io/careers/api-developer",
+    description: "Design and build APIs powering integrations across platforms. Work on GraphQL and REST architectures, API security, and developer experience. API-first company with strong engineering culture."
+  },
+  {
+    id: "job-037",
+    title: "Web Developer",
+    company: "WebWeavers",
+    location: "Kolkata",
+    mode: "Onsite",
+    experience: "Fresher",
+    skills: ["HTML", "CSS", "JavaScript", "PHP"],
+    source: "Naukri",
+    postedDaysAgo: 7,
+    salaryRange: "2.5–4.5 LPA",
+    applyUrl: "https://webweavers.in/careers/web-developer",
+    description: "Build responsive websites and web applications for diverse clients. Work with modern frontend technologies and CMS platforms. Agency environment with variety of projects."
+  },
+  {
+    id: "job-038",
+    title: "AI/ML Engineer",
+    company: "NeuralForge",
+    location: "Bengaluru",
+    mode: "Hybrid",
+    experience: "1-3",
+    skills: ["Python", "PyTorch", "NLP", "Computer Vision"],
+    source: "LinkedIn",
+    postedDaysAgo: 0,
+    salaryRange: "12–22 LPA",
+    applyUrl: "https://neuralforge.ai/careers/ml-engineer",
+    description: "Develop production ML systems for enterprise clients. Work on deep learning, NLP, and computer vision applications. Research-driven company with focus on innovation."
+  },
+  {
+    id: "job-039",
+    title: "Salesforce Developer",
+    company: "CloudCrafters",
+    location: "Hyderabad",
+    mode: "Remote",
+    experience: "0-1",
+    skills: ["Apex", "Visualforce", "Lightning", "SOQL"],
+    source: "Indeed",
+    postedDaysAgo: 3,
+    salaryRange: "5–10 LPA",
+    applyUrl: "https://cloudcrafters.co/careers/salesforce-dev",
+    description: "Customize and extend Salesforce platforms for clients. Build Apex triggers, Lightning components, and integrations. High demand skill with excellent career prospects."
+  },
+  {
+    id: "job-040",
+    title: "Embedded Systems Engineer",
+    company: "IoT Innovations",
+    location: "Chennai",
+    mode: "Onsite",
+    experience: "0-1",
+    skills: ["C", "C++", "Microcontrollers", "RTOS"],
+    source: "Naukri",
+    postedDaysAgo: 5,
+    salaryRange: "4–8 LPA",
+    applyUrl: "https://iotinnovations.in/careers/embedded-engineer",
+    description: "Develop firmware for IoT devices and embedded systems. Work on hardware-software integration, sensor interfaces, and low-power optimization. Hands-on role with physical products."
+  },
+  {
+    id: "job-041",
+    title: "PHP Developer",
+    company: "CodeCraft Agency",
+    location: "Ahmedabad",
+    mode: "Hybrid",
+    experience: "0-1",
+    skills: ["PHP", "Laravel", "MySQL", "jQuery"],
+    source: "LinkedIn",
+    postedDaysAgo: 4,
+    salaryRange: "3–6 LPA",
+    applyUrl: "https://codecraft.in/careers/php-developer",
+    description: "Build web applications using PHP and Laravel framework. Work on e-commerce sites, CMS solutions, and custom business applications. Growing agency with international clients."
+  },
+  {
+    id: "job-042",
+    title: "React Native Developer",
+    company: "MobileFirst Apps",
+    location: "Pune",
+    mode: "Remote",
+    experience: "1-3",
+    skills: ["React Native", "JavaScript", "iOS", "Android"],
+    source: "Indeed",
+    postedDaysAgo: 2,
+    salaryRange: "8–14 LPA",
+    applyUrl: "https://mobilefirst.io/careers/react-native",
+    description: "Build native mobile apps using React Native. Work on cross-platform solutions with native module integration. Remote team building apps for startups and enterprises."
+  },
+  {
+    id: "job-043",
+    title: "Business Analyst",
+    company: "StratEdge Consulting",
+    location: "Mumbai",
+    mode: "Onsite",
+    experience: "0-1",
+    skills: ["Requirements Gathering", "SQL", "Documentation", "Agile"],
+    source: "Naukri",
+    postedDaysAgo: 6,
+    salaryRange: "5–9 LPA",
+    applyUrl: "https://stratedge.com/careers/business-analyst",
+    description: "Bridge business needs and technical solutions. Gather requirements, create documentation, and support project delivery. Consulting environment with exposure to multiple industries."
+  },
+  {
+    id: "job-044",
+    title: "Network Engineer",
+    company: "NetCore Solutions",
+    location: "Delhi",
+    mode: "Hybrid",
+    experience: "1-3",
+    skills: ["Cisco", "Routing", "Switching", "Network Security"],
+    source: "LinkedIn",
+    postedDaysAgo: 3,
+    salaryRange: "6–11 LPA",
+    applyUrl: "https://netcore.in/careers/network-engineer",
+    description: "Design and maintain enterprise network infrastructure. Configure routers, switches, and firewalls. Ensure network security and optimal performance."
+  },
+  {
+    id: "job-045",
+    title: "Go Developer",
+    company: "SpeedStack Systems",
+    location: "Bengaluru",
+    mode: "Remote",
+    experience: "1-3",
+    skills: ["Go", "Gin", "gRPC", "Microservices"],
+    source: "Indeed",
+    postedDaysAgo: 1,
+    salaryRange: "12–20 LPA",
+    applyUrl: "https://speedstack.dev/careers/go-developer",
+    description: "Build high-performance backend services with Go. Work on distributed systems, microservices, and cloud-native applications. Modern tech stack with focus on performance."
+  },
+  {
+    id: "job-046",
+    title: "UI Developer",
+    company: "DesignTech",
+    location: "Hyderabad",
+    mode: "Onsite",
+    experience: "0-1",
+    skills: ["HTML5", "CSS3", "Sass", "JavaScript"],
+    source: "Naukri",
+    postedDaysAgo: 4,
+    salaryRange: "4–7 LPA",
+    applyUrl: "https://designtech.co/careers/ui-developer",
+    description: "Transform designs into pixel-perfect web interfaces. Work with modern CSS, animations, and responsive design. Collaborative team focused on design excellence."
+  },
+  {
+    id: "job-047",
+    title: "Data Engineer",
+    company: "PipelinePro",
+    location: "Chennai",
+    mode: "Hybrid",
+    experience: "1-3",
+    skills: ["Python", "Spark", "Kafka", "Snowflake"],
+    source: "LinkedIn",
+    postedDaysAgo: 2,
+    salaryRange: "9–16 LPA",
+    applyUrl: "https://pipelinepro.io/careers/data-engineer",
+    description: "Build data pipelines and warehouses for analytics. Work with big data technologies, ETL processes, and cloud data platforms. Data-driven company with modern stack."
+  },
+  {
+    id: "job-048",
+    title: "Angular Developer",
+    company: "FrontEdge",
+    location: "Pune",
+    mode: "Remote",
+    experience: "1-3",
+    skills: ["Angular", "TypeScript", "RxJS", "NgRx"],
+    source: "Indeed",
+    postedDaysAgo: 5,
+    salaryRange: "8–14 LPA",
+    applyUrl: "https://frontedge.tech/careers/angular-dev",
+    description: "Develop enterprise web applications with Angular. Work on complex SPAs, state management, and performance optimization. Remote-friendly with strong engineering practices."
+  },
+  {
+    id: "job-049",
+    title: "Support Engineer",
+    company: "HelpDesk Pro",
+    location: "Jaipur",
+    mode: "Onsite",
+    experience: "Fresher",
+    skills: ["Linux", "SQL", "Troubleshooting", "Customer Support"],
+    source: "Naukri",
+    postedDaysAgo: 7,
+    salaryRange: "2.5–4.5 LPA",
+    applyUrl: "https://helpdeskpro.in/careers/support-engineer",
+    description: "Provide technical support for enterprise software products. Troubleshoot issues, document solutions, and ensure customer satisfaction. Great entry point into tech careers."
+  },
+  {
+    id: "job-050",
+    title: "Ruby on Rails Developer",
+    company: "RailsFactory",
+    location: "Chennai",
+    mode: "Hybrid",
+    experience: "1-3",
+    skills: ["Ruby", "Rails", "PostgreSQL", "Sidekiq"],
+    source: "LinkedIn",
+    postedDaysAgo: 3,
+    salaryRange: "8–15 LPA",
+    applyUrl: "https://railsfactory.com/careers/rails-dev",
+    description: "Build web applications with Ruby on Rails. Work on SaaS products, API development, and background job processing. Established product company with Rails expertise."
+  },
+  {
+    id: "job-051",
+    title: "Cybersecurity Analyst",
+    company: "ShieldSec",
+    location: "Bengaluru",
+    mode: "Onsite",
+    experience: "0-1",
+    skills: ["SIEM", "Threat Analysis", "Incident Response", "Python"],
+    source: "Indeed",
+    postedDaysAgo: 1,
+    salaryRange: "5–10 LPA",
+    applyUrl: "https://shieldsec.io/careers/security-analyst",
+    description: "Monitor and respond to security threats and incidents. Analyze logs, investigate alerts, and implement security controls. Growing cybersecurity firm with training programs."
+  },
+  {
+    id: "job-052",
+    title: "Vue.js Developer",
+    company: "VueVenture",
+    location: "Remote",
+    mode: "Remote",
+    experience: "0-1",
+    skills: ["Vue.js", "Nuxt", "JavaScript", "Tailwind"],
+    source: "Naukri",
+    postedDaysAgo: 4,
+    salaryRange: "5–9 LPA",
+    applyUrl: "https://vueventure.dev/careers/vue-dev",
+    description: "Build modern web apps with Vue.js and Nuxt. Work on SPAs, SSR applications, and component libraries. Fully distributed team with async workflow."
+  },
+  {
+    id: "job-053",
+    title: "ETL Developer",
+    company: "DataSync Solutions",
+    location: "Hyderabad",
+    mode: "Hybrid",
+    experience: "1-3",
+    skills: ["Informatica", "SQL", "Data Warehousing", "SSIS"],
+    source: "LinkedIn",
+    postedDaysAgo: 2,
+    salaryRange: "7–12 LPA",
+    applyUrl: "https://datasync.in/careers/etl-developer",
+    description: "Design and implement ETL processes for data integration. Work with enterprise ETL tools, data quality, and warehouse optimization. Consulting environment with diverse clients."
+  },
+  {
+    id: "job-054",
+    title: "Scrum Master",
+    company: "AgileWorks",
+    location: "Pune",
+    mode: "Onsite",
+    experience: "1-3",
+    skills: ["Scrum", "Agile", "JIRA", "Facilitation"],
+    source: "Indeed",
+    postedDaysAgo: 5,
+    salaryRange: "8–14 LPA",
+    applyUrl: "https://agileworks.co/careers/scrum-master",
+    description: "Facilitate agile ceremonies and coach development teams. Remove impediments, track progress, and foster continuous improvement. Certified Scrum Masters preferred."
+  },
+  {
+    id: "job-055",
+    title: "Power BI Developer",
+    company: "VisualData Corp",
+    location: "Chennai",
+    mode: "Remote",
+    experience: "0-1",
+    skills: ["Power BI", "DAX", "SQL", "Data Modeling"],
+    source: "Naukri",
+    postedDaysAgo: 3,
+    salaryRange: "5–9 LPA",
+    applyUrl: "https://visualdata.co/careers/powerbi-dev",
+    description: "Create interactive dashboards and reports with Power BI. Transform data into insights, build data models, and optimize DAX queries. Remote role with flexible hours."
+  },
+  {
+    id: "job-056",
+    title: "Solutions Architect",
+    company: "ArchiTech Systems",
+    location: "Mumbai",
+    mode: "Hybrid",
+    experience: "3-5",
+    skills: ["System Design", "Cloud Architecture", "Microservices", "AWS"],
+    source: "LinkedIn",
+    postedDaysAgo: 1,
+    salaryRange: "18–30 LPA",
+    applyUrl: "https://architech.io/careers/solutions-architect",
+    description: "Design scalable technical solutions for enterprise clients. Lead architecture decisions, evaluate technologies, and guide development teams. Senior role with significant impact."
+  },
+  {
+    id: "job-057",
+    title: "Test Automation Engineer",
+    company: "AutoTest Labs",
+    location: "Gurugram",
+    mode: "Onsite",
+    experience: "0-1",
+    skills: ["Selenium", "Python", "Robot Framework", "CI/CD"],
+    source: "Indeed",
+    postedDaysAgo: 6,
+    salaryRange: "5–9 LPA",
+    applyUrl: "https://autotest.io/careers/automation-engineer",
+    description: "Build and maintain automated test suites. Work on web and API testing, integrate with CI/CD pipelines, and ensure release quality. Modern testing practices with code-first approach."
+  },
+  {
+    id: "job-058",
+    title: "Magento Developer",
+    company: "EcomExperts",
+    location: "Ahmedabad",
+    mode: "Hybrid",
+    experience: "1-3",
+    skills: ["Magento", "PHP", "MySQL", "JavaScript"],
+    source: "Naukri",
+    postedDaysAgo: 4,
+    salaryRange: "6–11 LPA",
+    applyUrl: "https://ecomexperts.in/careers/magento-dev",
+    description: "Develop and customize e-commerce solutions on Magento platform. Build themes, extensions, and integrations for online stores. E-commerce focused agency with diverse clients."
+  },
+  {
+    id: "job-059",
+    title: "IT Support Specialist",
+    company: "TechCare Services",
+    location: "Kochi",
+    mode: "Onsite",
+    experience: "Fresher",
+    skills: ["Windows", "Active Directory", "Office 365", "Hardware"],
+    source: "LinkedIn",
+    postedDaysAgo: 8,
+    salaryRange: "2–4 LPA",
+    applyUrl: "https://techcare.in/careers/it-support",
+    description: "Provide IT support for hardware, software, and network issues. Manage user accounts, troubleshoot problems, and maintain IT assets. Entry-level role with training provided."
+  },
+  {
+    id: "job-060",
+    title: "Principal Engineer",
+    company: "ScaleUp Technologies",
+    location: "Bengaluru",
+    mode: "Hybrid",
+    experience: "3-5",
+    skills: ["System Architecture", "Java", "Distributed Systems", "Leadership"],
+    source: "Indeed",
+    postedDaysAgo: 0,
+    salaryRange: "25–40 LPA",
+    applyUrl: "https://scaleup.tech/careers/principal-engineer",
+    description: "Lead technical initiatives and mentor engineering teams. Define architecture, establish best practices, and drive technical excellence. Senior leadership role at fast-growing startup."
+  }
+];
+
+// ============================================
+// LOCAL STORAGE UTILITIES
+// ============================================
+
+const STORAGE_KEY = "jobTracker_savedJobs";
+
+function getSavedJobs() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  return saved ? JSON.parse(saved) : [];
+}
+
+function saveJob(jobId) {
+  const saved = getSavedJobs();
+  if (!saved.includes(jobId)) {
+    saved.push(jobId);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+  }
+}
+
+function unsaveJob(jobId) {
+  const saved = getSavedJobs();
+  const index = saved.indexOf(jobId);
+  if (index > -1) {
+    saved.splice(index, 1);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+  }
+}
+
+function isJobSaved(jobId) {
+  return getSavedJobs().includes(jobId);
+}
+
+// ============================================
+// FILTER STATE
+// ============================================
+
+let currentFilters = {
+  keyword: "",
+  location: "",
+  mode: "",
+  experience: "",
+  source: "",
+  sort: "latest"
+};
+
+// ============================================
+// UTILITY FUNCTIONS
+// ============================================
+
+function getUniqueValues(field) {
+  const values = JOBS_DATA.map(job => job[field]);
+  return [...new Set(values)].sort();
+}
+
+function formatPostedTime(days) {
+  if (days === 0) return "Today";
+  if (days === 1) return "1 day ago";
+  return `${days} days ago`;
+}
+
+function filterJobs() {
+  let filtered = JOBS_DATA.filter(job => {
+    if (currentFilters.keyword) {
+      const keyword = currentFilters.keyword.toLowerCase();
+      const matchesTitle = job.title.toLowerCase().includes(keyword);
+      const matchesCompany = job.company.toLowerCase().includes(keyword);
+      const matchesSkills = job.skills.some(s => s.toLowerCase().includes(keyword));
+      if (!matchesTitle && !matchesCompany && !matchesSkills) return false;
+    }
+    if (currentFilters.location && job.location !== currentFilters.location) return false;
+    if (currentFilters.mode && job.mode !== currentFilters.mode) return false;
+    if (currentFilters.experience && job.experience !== currentFilters.experience) return false;
+    if (currentFilters.source && job.source !== currentFilters.source) return false;
+    return true;
+  });
+
+  if (currentFilters.sort === "latest") {
+    filtered.sort((a, b) => a.postedDaysAgo - b.postedDaysAgo);
+  } else if (currentFilters.sort === "salary-high") {
+    filtered.sort((a, b) => {
+      const getMaxSalary = (salary) => {
+        const match = salary.match(/(\d+)/g);
+        return match ? parseInt(match[match.length - 1]) : 0;
+      };
+      return getMaxSalary(b.salaryRange) - getMaxSalary(a.salaryRange);
+    });
+  } else if (currentFilters.sort === "salary-low") {
+    filtered.sort((a, b) => {
+      const getMinSalary = (salary) => {
+        const match = salary.match(/(\d+)/g);
+        return match ? parseInt(match[0]) : 0;
+      };
+      return getMinSalary(a.salaryRange) - getMinSalary(b.salaryRange);
+    });
+  }
+
+  return filtered;
+}
+
+// ============================================
+// RENDER FUNCTIONS
+// ============================================
+
+function createJobCard(job) {
+  const saved = isJobSaved(job.id);
+  return `
+    <div class="job-card" data-job-id="${job.id}">
+      <div class="job-card__header">
+        <h3 class="job-card__title">${job.title}</h3>
+        <span class="job-card__company">${job.company}</span>
+      </div>
+      <div class="job-card__meta">
+        <span class="job-card__location">${job.location}</span>
+        <span class="job-card__separator">•</span>
+        <span class="job-card__mode">${job.mode}</span>
+      </div>
+      <div class="job-card__details">
+        <span class="job-card__experience">${job.experience}</span>
+        <span class="job-card__salary">${job.salaryRange}</span>
+      </div>
+      <div class="job-card__footer">
+        <span class="job-card__source badge badge--${job.source.toLowerCase()}">${job.source}</span>
+        <span class="job-card__posted">${formatPostedTime(job.postedDaysAgo)}</span>
+      </div>
+      <div class="job-card__actions">
+        <button class="btn btn--secondary btn--sm" data-action="view" data-job-id="${job.id}">View</button>
+        <button class="btn ${saved ? 'btn--primary' : 'btn--ghost'} btn--sm" data-action="save" data-job-id="${job.id}">
+          ${saved ? 'Saved' : 'Save'}
+        </button>
+        <button class="btn btn--primary btn--sm" data-action="apply" data-url="${job.applyUrl}">Apply</button>
+      </div>
+    </div>
+  `;
+}
+
+function createFilterBar() {
+  const locations = getUniqueValues("location");
+  const modes = getUniqueValues("mode");
+  const experiences = getUniqueValues("experience");
+  const sources = getUniqueValues("source");
+
+  return `
+    <div class="filter-bar">
+      <div class="filter-bar__row">
+        <div class="filter-bar__search">
+          <input type="text" class="field__input" id="filterKeyword" placeholder="Search jobs, companies, skills..." value="${currentFilters.keyword}">
+        </div>
+        <div class="filter-bar__dropdowns">
+          <select class="field__input" id="filterLocation">
+            <option value="">All Locations</option>
+            ${locations.map(loc => `<option value="${loc}" ${currentFilters.location === loc ? 'selected' : ''}>${loc}</option>`).join('')}
+          </select>
+          <select class="field__input" id="filterMode">
+            <option value="">All Modes</option>
+            ${modes.map(mode => `<option value="${mode}" ${currentFilters.mode === mode ? 'selected' : ''}>${mode}</option>`).join('')}
+          </select>
+          <select class="field__input" id="filterExperience">
+            <option value="">All Experience</option>
+            ${experiences.map(exp => `<option value="${exp}" ${currentFilters.experience === exp ? 'selected' : ''}>${exp}</option>`).join('')}
+          </select>
+          <select class="field__input" id="filterSource">
+            <option value="">All Sources</option>
+            ${sources.map(src => `<option value="${src}" ${currentFilters.source === src ? 'selected' : ''}>${src}</option>`).join('')}
+          </select>
+          <select class="field__input" id="filterSort">
+            <option value="latest" ${currentFilters.sort === 'latest' ? 'selected' : ''}>Latest First</option>
+            <option value="salary-high" ${currentFilters.sort === 'salary-high' ? 'selected' : ''}>Salary: High to Low</option>
+            <option value="salary-low" ${currentFilters.sort === 'salary-low' ? 'selected' : ''}>Salary: Low to High</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function createEmptyState(message = "No jobs match your search.") {
+  return `
+    <div class="empty-state">
+      <div class="empty-state__icon">📭</div>
+      <h3 class="empty-state__title">${message}</h3>
+      <p class="empty-state__text">Try adjusting your filters or search criteria.</p>
+    </div>
+  `;
+}
+
+function createJobModal(job) {
+  return `
+    <div class="modal-overlay" id="jobModal">
+      <div class="modal">
+        <div class="modal__header">
+          <h2 class="modal__title">${job.title}</h2>
+          <button class="modal__close" data-action="closeModal">&times;</button>
+        </div>
+        <div class="modal__body">
+          <div class="modal__company">${job.company}</div>
+          <div class="modal__meta">
+            <span>${job.location}</span>
+            <span>•</span>
+            <span>${job.mode}</span>
+            <span>•</span>
+            <span>${job.experience}</span>
+          </div>
+          <div class="modal__section">
+            <h4>Description</h4>
+            <p>${job.description}</p>
+          </div>
+          <div class="modal__section">
+            <h4>Skills Required</h4>
+            <div class="skills-list">
+              ${job.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+            </div>
+          </div>
+          <div class="modal__section">
+            <h4>Salary</h4>
+            <p>${job.salaryRange}</p>
+          </div>
+          <div class="modal__section">
+            <h4>Source</h4>
+            <span class="badge badge--${job.source.toLowerCase()}">${job.source}</span>
+            <span class="modal__posted">Posted ${formatPostedTime(job.postedDaysAgo)}</span>
+          </div>
+        </div>
+        <div class="modal__footer">
+          <button class="btn btn--secondary" data-action="closeModal">Close</button>
+          <button class="btn btn--primary" data-action="apply" data-url="${job.applyUrl}">Apply Now</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================
+// EVENT HANDLERS
+// ============================================
+
+function handleFilterChange() {
+  currentFilters.keyword = document.getElementById("filterKeyword")?.value || "";
+  currentFilters.location = document.getElementById("filterLocation")?.value || "";
+  currentFilters.mode = document.getElementById("filterMode")?.value || "";
+  currentFilters.experience = document.getElementById("filterExperience")?.value || "";
+  currentFilters.source = document.getElementById("filterSource")?.value || "";
+  currentFilters.sort = document.getElementById("filterSort")?.value || "latest";
+  
+  const path = window.location.pathname;
+  if (path === "/dashboard" || path === "/") {
+    renderDashboard();
+  }
+}
+
+function handleJobAction(event) {
+  const button = event.target.closest("[data-action]");
+  if (!button) return;
+
+  const action = button.getAttribute("data-action");
+  const jobId = button.getAttribute("data-job-id");
+  const url = button.getAttribute("data-url");
+
+  if (action === "view" && jobId) {
+    const job = JOBS_DATA.find(j => j.id === jobId);
+    if (job) {
+      showJobModal(job);
+    }
+  } else if (action === "save" && jobId) {
+    if (isJobSaved(jobId)) {
+      unsaveJob(jobId);
+      button.textContent = "Save";
+      button.classList.remove("btn--primary");
+      button.classList.add("btn--ghost");
+    } else {
+      saveJob(jobId);
+      button.textContent = "Saved";
+      button.classList.remove("btn--ghost");
+      button.classList.add("btn--primary");
+    }
+  } else if (action === "apply" && url) {
+    window.open(url, "_blank");
+  } else if (action === "closeModal") {
+    closeModal();
+  }
+}
+
+function showJobModal(job) {
+  const existingModal = document.getElementById("jobModal");
+  if (existingModal) {
+    existingModal.remove();
+  }
+  
+  const modalHtml = createJobModal(job);
+  document.body.insertAdjacentHTML("beforeend", modalHtml);
+  
+  document.getElementById("jobModal").addEventListener("click", (e) => {
+    if (e.target.id === "jobModal") {
+      closeModal();
+    }
+  });
+}
+
+function closeModal() {
+  const modal = document.getElementById("jobModal");
+  if (modal) {
+    modal.remove();
+  }
+}
+
+// ============================================
+// ROUTE RENDERERS
+// ============================================
+
+function renderDashboard() {
+  const filteredJobs = filterJobs();
+  const jobsHtml = filteredJobs.length > 0 
+    ? filteredJobs.map(job => createJobCard(job)).join('')
+    : createEmptyState();
+
+  return `
+    <div class="route-body">
+      ${createFilterBar()}
+      <div class="jobs-grid">
+        ${jobsHtml}
+      </div>
+    </div>
+  `;
+}
+
+function renderSaved() {
+  const savedIds = getSavedJobs();
+  const savedJobs = JOBS_DATA.filter(job => savedIds.includes(job.id));
+  
+  const jobsHtml = savedJobs.length > 0
+    ? savedJobs.map(job => createJobCard(job)).join('')
+    : createEmptyState("No saved jobs yet.");
+
+  return `
+    <div class="route-body">
+      <div class="jobs-grid">
+        ${jobsHtml}
+      </div>
+    </div>
+  `;
+}
+
 document.addEventListener("click", (event) => {
   const button = event.target.closest("[data-copy-target]");
   if (!button) return;
@@ -37,35 +1225,23 @@ const ROUTES = {
         <p class="landing-lead">
           Precision-matched job discovery delivered daily at 9AM. Configure your preferences once, then let the system do the scanning.
         </p>
-        <button class="btn btn--primary" type="button" data-route-target="/settings">
-          Start Tracking
+        <button class="btn btn--primary" type="button" data-route-target="/dashboard">
+          Browse Jobs
         </button>
       </div>
     `,
   },
   "/dashboard": {
     title: "Dashboard",
-    heading: "Dashboard",
-    subtitle: "This section will be built in the next step.",
-    body: `
-      <div class="route-body">
-        <p class="card__copy">
-          No jobs yet. In the next step, you will load a realistic dataset.
-        </p>
-      </div>
-    `,
+    heading: "Job Dashboard",
+    subtitle: "Discover 60+ curated tech opportunities from top Indian companies.",
+    render: renderDashboard,
   },
   "/saved": {
     title: "Saved",
     heading: "Saved Jobs",
-    subtitle: "This section will be built in the next step.",
-    body: `
-      <div class="route-body">
-        <p class="card__copy">
-          Your saved roles will appear here. In the next step, you will be able to pin and revisit the most relevant opportunities.
-        </p>
-      </div>
-    `,
+    subtitle: "Your bookmarked opportunities for quick access.",
+    render: renderSaved,
   },
   "/digest": {
     title: "Digest",
@@ -189,7 +1365,12 @@ function renderRoute(pathname, options) {
   }
 
   if (routeBodyEl) {
-    routeBodyEl.innerHTML = config.body || "";
+    if (config.render) {
+      routeBodyEl.innerHTML = config.render();
+      attachFilterListeners();
+    } else {
+      routeBodyEl.innerHTML = config.body || "";
+    }
   }
 
   if (typeof document !== "undefined") {
@@ -216,6 +1397,25 @@ function renderRoute(pathname, options) {
     }
   }
 }
+
+function attachFilterListeners() {
+  const filterIds = ["filterKeyword", "filterLocation", "filterMode", "filterExperience", "filterSource", "filterSort"];
+  filterIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("change", handleFilterChange);
+      if (id === "filterKeyword") {
+        el.addEventListener("keyup", (e) => {
+          if (e.key === "Enter") handleFilterChange();
+        });
+      }
+    }
+  });
+}
+
+document.addEventListener("click", (event) => {
+  handleJobAction(event);
+});
 
 document.addEventListener("click", (event) => {
   const link = event.target.closest("[data-nav-link]");
